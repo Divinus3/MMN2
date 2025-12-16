@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<style>
+		body,header {
+			background-image: url("img/fishpond.jpg");
+		}
+	</style>
+	<meta charset="UTF-8">
+	<title>fisch.net</title>
+	<link rel="stylesheet" type="text/css" href="fish_style.css">
+</head>
+<header>
+	<div id="header1">
+		<img src = "img/spinnyfish.gif" style="float:left;width:120px;height:120px;" alt="spinning fish">
+		<img src = "img/fishdotnet.gif" style="float:center;width:450px;height:180px;" alt="FISCH.NET">
+		<img src = "img/spinnyfish.gif" style="float:right;width:120px;height:120px;" alt="spinning fish">
+        <h2>Ein Fisch, eine Legende, eine Website</h2>
+
+		<img src = "img/spinnyfish.gif" style="float:left;width:120px;height:120px;" alt="spinning fish">
+		<img src = "img/spinnyfish.gif" style="float:right;width:120px;height:120px;" alt="spinning fish">
+	</div>
+</header>
+
+<body>
+    <script src="fishdata.js"></script>
+
+    <div class="fishmenu">
+        <a class="active" href="#Home"> Mainpond </a>
+		<a href="#About"> Origin story </a>
+		<a href="#Contact"> Fish me! </a>
+        <input type="text" id="searchBar" onkeyup="search()" placeholder="Search fish pics..">
+
+    </div>
+<div class="gallery-container">
+	<div id="fishContent">
+		
+	</div>
+</div>
+<div id="commentBox"class="commentBox">
+			<h3>Leave us a comment!</h3>
+			<form>
+				<textarea placeholder="Let us know what you think of the fishies!"></textarea>
+				<div class="button">
+					<input type="submit" value="Comment">
+					<button>Cancel</button>
+				</div>
+			</form>
+		</div>
+
+</body>
+
+<footer>
+	<p>Autor:innen: Elena Fisher, Arcana Hild, Lara Peters, Lucia Guenther</p>
+</footer>
+
+</html>

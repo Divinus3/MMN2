@@ -1,0 +1,201 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+#header1{
+    font-family: Geneva, Verdana, sans-serif;
+    text-align: center;
+    font-size: 50px;
+    color: aquamarine;
+    }
+
+.fishmenu{
+    padding: 20px;
+    font-family: Geneva;
+}
+.fishmenu a{
+    float: left;
+    text-decoration: none;
+    font-family: Geneva, Verdana, sans-serif;
+    display: block;
+    color: white;
+    text-align: center;
+
+    padding: 14px 16px;
+    font-size: 20px;
+}
+
+.fishmenu a:hover {
+    background-color: darkcyan;
+    color: lightgoldenrodyellow;
+}
+
+.fishmenu a.active {
+    background-color: darkgoldenrod;
+    color: lightgoldenrodyellow;
+}
+.fishmenu input[type=text] {
+    float: right;
+    border-color: darkgoldenrod;
+    background-color: lightgoldenrodyellow;
+    padding: 18px;
+    font-size: 17px;
+    font-family: Geneva;
+}
+gallery-container {
+    display: flex;
+    justify-content: center;
+}
+
+#fishContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 30px;
+}
+
+.imageContainer {
+    box-sizing: border-box;
+    text-align: center;
+    width: calc(33.33% - 30px); /* Adjusted width to fit three images per row with a 30px space */
+    margin: 15px 15px 15px 15px; /* Added bottom margin to create 30px space beneath the row */
+}
+
+.image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    border: 10px solid white;
+}
+
+.image:hover {
+    filter: brightness(60%);
+    border: 10px solid darkcyan;
+}
+
+
+.label {
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Feel free to replace with your preferred cute font */
+    font-size: 18px;
+    color: white;
+    padding: 3px;
+
+}
+.modalViewer {
+    display: none;
+    z-index: 1;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+}
+
+.modalBody {
+    display: grid;
+    /*align-items: center;
+    justify-content: center;
+    flex-direction: row;*/
+    max-width: 800px;
+    grid-template-columns: fit-content(50%) fit-content(50%);
+    grid-template-rows: fit-content(20%) fit-content(80%);
+    align-items: center;
+    background-color: rgb(245, 245, 245);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.modalInfoText {
+    /*align-self: flex-start;*/
+    grid-column-start: 1;
+    grid-column-end: 3;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    max-height: 50px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    padding: 10px;
+    background-color: black;
+    border-radius: 5px;
+    border: 2px solid white;
+}
+.modalComment {
+    grid-column-start: 2;
+    grid-column-end: 3;
+    grid-row-start: 2;
+    grid-row-end: 3;
+    justify-self: start;
+    text-align: left;
+    font-family: 'Tahoma', Geneva, Verdana, sans-serif;
+    color: grey;
+    padding: 10px;
+}
+
+.modalImage {
+    /*align-self: left;*/
+    justify-self: start;
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 2;
+    grid-row-end: 3;
+    max-height: 500px;
+    max-width: 600px;
+    border-radius: 10px;
+    /*margin-right: 2rem;*/
+}
+
+.commentBox{
+    justify-self: center;
+    width: 600px;
+    border: 2px solid #333;
+    padding: 15px 10px;
+    background-color: white;
+}
+.commentBox h3{
+    text-align: center;
+    margin-bottom: 15px;
+}
+textarea{
+    height: 20px;
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #aaa;
+    background-color: white;
+    margin-bottom: 10px;
+    resize: none;
+    outline: none;
+}
+input[type="submit"],button
+{
+    padding: 10px 15px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+}
+input[type="submit"]
+{
+    color: white;
+    background-color: darkblue;
+}
+button{
+    color: #333;
+    background-color: pink;
+}
+
+footer {
+    font-family: Arial, sans-serif;
+    background-color: #f1f1f1;
+    padding: 10px;
+    text-align: center;
+}

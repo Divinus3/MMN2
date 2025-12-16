@@ -1,0 +1,37 @@
+.gallery-container {
+    display: flex;
+    justify-content: center;
+}
+
+#fishContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    align-items: flex-start;
+    width:75%
+}
+
+.imageContainer {
+    width: 30%;
+    margin: 0 1.5% 30px 1.5%; /* Top margin for vertical spacing */
+    box-sizing: border-box;
+    text-align: center;
+    border: 10px solid white;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    transition: all 0.15s ease-in-out;
+}
+
+.image:hover {
+    filter:brightness(60%);
+}

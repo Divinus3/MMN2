@@ -1,0 +1,44 @@
+-let name = 'home'
+doctype html
+html
+  head
+    title= title
+    link(rel='stylesheet', href='/stylesheets/layout.css')
+    link(rel='stylesheet', href='/stylesheets/imageModal.css')
+    link(rel='stylesheet', href='/stylesheets/login.css')
+    link(rel='stylesheet', href='/stylesheets/dynamicMedia.css')
+    link(rel='stylesheet', href='/stylesheets/apiDoc.css')
+    script(src='/scripts/init.js')
+    script(src='/scripts/loginDisplay.js')
+    script(src='/scripts/login.js')
+    script(src='/scripts/signupDisplay.js')
+    script(src='/scripts/signup.js')
+    script(src='/scripts/contentDisplay.js')
+    script(src='/scripts/content.js')
+    script(src='/scripts/commentsDisplay.js')
+    script(src='/scripts/comments.js')
+    script(src='/scripts/search.js')
+
+  body
+    header
+      #header1
+        .fishmenu
+          img(src='/images/spinnyfish.gif' style='float:left;width:70px;height:70px;' alt='spinning fish')
+          a(class=(title==="Home" ? "active" : undefined) href='/') Main pond
+          a(class=(title==="API Documentation" ? "active" : undefined) href='/api') Api Documentation
+          .submenu
+            .fishies
+              img(src='/images/spinnyfish.gif' style='width:220px;height:220px;transform: scaleX(-1);' alt='spinning fish')
+              img(src='/images/spinnyfish.gif' style='width:220px;height:220px;' alt='spinning fish')
+            h4 Ein Fisch, eine Legende, eine Website
+          #loginButtons
+            a(onclick='openLoginPopup()') Login!
+            a(onclick='openSignupPopup()') Sign Up!
+          #userHello
+          input#searchBar(type='text' onkeyup='search()' placeholder='Search fish pics...')
+    block content
+
+    #endInfo You've fished through the whole pond bucko! Theres nothing more to see!
+
+    footer
+      p Autor:innen: Elena Fisher, Arcana Hild, Lara Peters, Lucia Guenther

@@ -1,0 +1,28 @@
+extends layout
+
+//- Block 'content' mit dynamischem Markup
+block content
+  .gallery-container
+    #fishContent
+      each media, index in mediaData
+        .imageContainer
+          //- Die Annotation
+          .label= media.annotation
+          //- Das Bild-Element
+          - const contentid = index+1;
+          - const inputid = "input" + contentid
+          a(onclick='showModal("modal' + + contentid +'")')
+            img.image(src=media.url, alt=media.annotation)
+
+          .modalViewer(id="modal" + contentid)
+            .modalBody
+              img.modalImage(src=media.url, alt=media.annotation)
+              .modalSideInfo
+                .modalInfoText=media.annotation
+                .modalCommentBody
+                  hr
+                  .modalComments(id="modalComments" + contentid)
+
+                  input.modalNewComment.input(id=inputid)
+                  button.sendCommentButton(onclick='uploadComment('+ inputid + ','+ contentid +')')
+                    i.arrow

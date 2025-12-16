@@ -1,0 +1,73 @@
+.docContainer {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    margin: 5%;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.docGrid {
+    display: grid;
+    
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "property description";
+}
+
+.property, .description {
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+
+    border-style: solid;
+    border-color: rgb(195, 195, 195);
+    
+    border-width: thin;
+}
+
+.property {
+    grid-column: 1;
+    border-left: 0;
+
+    font-weight: bold;
+}
+
+.description {
+    grid-column: 2;
+    border-right: 0;
+}
+
+.method {
+    color: rgb(22, 118, 207);
+    font-weight: bold;
+}
+
+.parameter {
+    color: rgb(190, 88, 15);
+    font-family: monospace;
+    font-size: large;
+    font-weight: bold;
+}
+
+.code {
+    font-family: monospace;
+    font-size: large;
+    font-weight: bold;
+}
+
+.datatype {
+    padding: 0.3em;
+    color: rgb(103, 103, 103);
+    background-color: rgba(124, 124, 124, 0.148);
+}
+
+.success {
+    padding: 0.3em;
+    background-color: rgba(100, 231, 100, 0.67);
+}
+
+.error {
+    padding: 0.3em;
+    background-color: rgba(231, 100, 124, 0.67);
+}

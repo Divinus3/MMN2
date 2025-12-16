@@ -1,0 +1,204 @@
+extends layout
+
+block content
+    .docContainer
+        h1 API Documentation
+
+        p Welcome to the fishnet API documentation. Learn here how to use our API to automatically fish through a bountiful pond filled with the finest aquatic specimen.
+            | <br/> This project is a work in progress and runs only locally as of yet. 'http://localhost:3000' will be used as the default url for documenting all api calls until a domain is established.
+
+        h2 /content
+        p /content is used to fetch new content elements. These consist of an image with a title, description, and an author. Call this endpoint with an offset to fetch 3 elements, starting at offset.
+        .docGrid
+            .property
+                p url
+            .description
+                p /content/<span class="parameter">{offset}</span>
+            .property
+                p http-Method
+            .description
+                p <span class="method">GET</span>
+            .property
+                p parameters
+            .description 
+                p <span class="parameter">{offset}</span> <span class="datatype">path parameter</span> Integer representing where the loaded content starts. The first loaded content has the ID <span class="code"> offset</span>
+            .property
+                p response
+            .description
+                p <span class="success">200</span> <span class="datatype">json object</span> an object containing the requested content elements and meta information
+                p.code 0: {
+                    | <br/> content_id: 1
+                    | <br/> title: "Fish on side"
+                    | <br/> type: "image"
+                    | <br/> url: "images/fishonside.jpg"
+                    | <br/> description: "Fish on side"
+                    | <br/> author_id: 1
+                    | <br/> visibility: "public"
+                    | <br/> creation_date: "2023-12-21T22:50:10.000Z"
+                    | <br/> }
+                    | <br/> 1:
+                    | <br/> {...}
+                    | <br/> 2:
+                    | <br/> {...}
+                    | <br/> count: 3
+                    | <br/> offset: 0      
+                p <span class="parameter">0:{...}, 1:{...}, 2:{...}</span> the 3 content objects that are fetched. Note, that less than 3 elements might be returned, if the end of the content is reached. <span class="code">count</span> will indicate how many elements were returned.
+                    | <br/> <span class="parameter">count</span> how many elements were returned
+                    | <br/> <span class="parameter">offset</span> offset which this endpoint was called with
+            .property
+                p error responses
+            .description
+                p <span class="error">500</span> <span class="datatype">json object</span> <span class="code">message: Database is currently not accessible.</span>
+            .property
+                p usage
+            .description
+                p <span class="code">http://localhost:3000/content/12</span> fetches content elements 12-14
+
+        h2 /signup
+        p /signup is used for registering a new user profile.
+        .docGrid
+            .property
+                p url
+            .description
+                p /signup
+            .property
+                p http-Method
+            .description
+                p <span class="method">POST</span>
+            .property
+                p parameters
+            .description 
+                p <span class="parameter">{POST body}</span> <span class="datatype">json object</span> 
+                p.code { username: "username"
+                    | <br/> password: "password"}
+                p <span class="parameter">username</span> username that should be registered
+                    | <br/> <span class="parameter">password</span> password that the user should be registered with
+            .property
+                p response
+            .description
+                p <span class="success">201</span> <span class="datatype">json object</span> <span class="code">message: Profile successfully created.</span>
+            .property
+                p error responses
+            .description
+                p <span class="error">500</span> <span class="datatype">json object</span> <span class="code">message: Database is currently not accessible.</span>
+            .property
+                p usage
+            .description
+                p <span class="code">http://localhost:3000/signup</span>
+
+        h2 /login
+        p /login is used for logging in an exisiting user profile.
+        .docGrid
+            .property
+                p url
+            .description
+                p /login
+            .property
+                p http-Method
+            .description
+                p <span class="method">POST</span>
+            .property
+                p parameters
+            .description 
+                p <span class="parameter">{POST body}</span> <span class="datatype">json object</span> 
+                p.code { username: "username"
+                    | <br/> password: "password"}
+                p <span class="parameter">username</span> username that should be logged in
+                    | <br/> <span class="parameter">password</span> password that the user should be logged in with
+            .property
+                p response
+            .description
+                p <span class="success">200</span> <span class="datatype">json object</span>
+                p.code { username: "username"
+                    | <br/> password: "password"}
+                p returns the username and the password, that were used in the POST body as a success response. You can use those values to conveniently cache them for later authentification (comments).
+            .property
+                p error responses
+            .description
+                p <span class="error">500</span> <span class="datatype">json object</span> <span class="code">message: Database is currently not accessible.</span>
+                p <span class="error">404</span> <span class="datatype">json object</span> <span class="code">message: The username does not exist.</span>
+                p <span class="error">403</span> <span class="datatype">json object</span> <span class="code">message: The password does not match the username.</span>
+            .property
+                p usage
+            .description
+                p <span class="code">http://localhost:3000/login</span>
+
+        h2 /comments
+        p /comments is used to fetch and post comments of a specified content element. For posting a comment, authentification with a username and password is necessary. 
+        p The following endpoint is used for fetching comments:
+        .docGrid
+            .property
+                p url
+            .description
+                p /comments/<span class="parameter">{content_id}</span>
+            .property
+                p http-Method
+            .description
+                p <span class="method">GET</span>
+            .property
+                p parameters
+            .description 
+                p <span class="parameter">{content_id}</span> <span class="datatype">path parameter</span> Integer representing from which content ID comments should be fetched.
+            .property
+                p response
+            .description
+                p <span class="success">200</span> <span class="datatype">json object</span> an object containing the requested comments
+                p.code 0: {
+                    | <br/> comment_text: "comment text"
+                    | <br/> username: "username" }
+                    | <br/> 1: {...}
+                    | <br/> 2: {...}
+                p <span class="parameter">0:{...}, 1:{...}, 2:{...}</span> all comment objects belonging to the specified <span class="code">content_id</span>
+                    | <br/> <span class="parameter">comment_text</span> the comment text
+                    | <br/> <span class="parameter">username</span> username of the comment author
+            .property
+                p error responses
+            .description
+                p <span class="error">500</span> <span class="datatype">json object</span> <span class="code">message: Database is currently not accessible.</span>
+            .property
+                p usage
+            .description
+                p <span class="code">http://localhost:3000/comments/12</span> fetches all comments of the content element with the ID 12
+
+        
+        p <br/>For posting comments, use the same endpoint with a POST-Request:
+        .docGrid
+            .property
+                p url
+            .description
+                p /comments/<span class="parameter">{content_id}</span>
+            .property
+                p http-Method
+            .description
+                p <span class="method">POST</span>
+            .property
+                p parameters
+            .description 
+                p <span class="parameter">{content_id}</span> <span class="datatype">path parameter</span> Integer representing from which content ID comments should be fetched.
+                p <span class="parameter">{POST body}</span> <span class="datatype">json object</span> 
+                p.code { commenttext: "comment text"
+                    | <br/> contentid: 0
+                    | <br/> username: "username"
+                    | <br/> password: "password" }
+                p <span class="parameter">commenttext</span> comment that should be posted
+                    | <br/> <span class="parameter">contentid</span> content ID that the comment should be posted to
+                    | <br/> <span class="parameter">username</span> username of the authenticating user
+                    | <br/> <span class="parameter">password</span> password of the authenticating user
+            .property
+                p response
+            .description
+                p <span class="success">201</span> <span class="datatype">json object</span> <span class="code">message: Comment created.</span>
+            .property
+                p error responses
+            .description
+                p <span class="error">500</span> <span class="datatype">json object</span> <span class="code">message: Database is currently not accessible.</span>
+                p <span class="error">400</span> <span class="datatype">json object</span> <span class="code">message: contentid is not definded.</span>
+                p <span class="error">400</span> <span class="datatype">json object</span> <span class="code">message: userid is not definded.</span>
+                p <span class="error">401</span> <span class="datatype">json object</span> <span class="code">message: password is not definded.</span>
+                p <span class="error">400</span> <span class="datatype">json object</span> <span class="code">message: comment is empty.</span>
+                p <span class="error">404</span> <span class="datatype">json object</span> <span class="code">message: content does not exist.</span> This error occurs when attempting to post a comment to a content element that does not exist.
+                p <span class="error">401</span> <span class="datatype">json object</span> <span class="code">message: User could not be authenticated.</span> This error occurs when user authentification has failed. Please check your username and password and try again.
+            .property
+                p usage
+            .description
+                p <span class="code">http://localhost:3000/comments/12</span> posts a comment to the content with the ID 12
